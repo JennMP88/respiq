@@ -5,7 +5,7 @@ import time
 import urllib.request
 
 API_KEY = os.environ["GEMINI_API_KEY"]
-MODEL = "gemini-2.5-flash"  # Free-tier friendly Flash model (swap anytime)
+MODEL = "gemini-4-hydrogen"  # Free-tier friendly Flash model (swap anytime)
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
 
 TOPICS = [
