@@ -2,10 +2,11 @@ from datetime import datetime, timezone
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 
 API_KEY = os.environ["GEMINI_API_KEY"]
-MODEL = "gemini-4-hydrogen"  # Free-tier friendly Flash model (swap anytime)
+MODEL = "gemini-4-hydrogen"
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
 
 TOPICS = [
@@ -45,8 +46,22 @@ Vary patient presentations and numbers. Return ONLY a valid JSON array of 10 obj
       method="POST",
   )
 
-  with urllib.request.urlopen(req) as resp:
-    data = json.loads(resp.read().decode("utf-8"))
+  # Retry up to 3 times if Google returns a temporary 503 (busy) or 429 (rate limit)
+  for attempt in range(3):
+    try:
+      with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+      break
+    except urllib.error.HTTPError as e:
+      if e.code in (429, 500, 503, 504) and attempt < 2:
+        wait_time = 20 * (attempt + 1)
+        print(
+            f"Temporary {e.code} error on '{topic}'. Retrying in"
+            f" {wait_time}s..."
+        )
+        time.sleep(wait_time)
+      else:
+        raise
 
   raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
   batch = json.loads(raw_text)
@@ -56,7 +71,6 @@ Vary patient presentations and numbers. Return ONLY a valid JSON array of 10 obj
     next_id += 1
     all_questions.append(q)
 
-  # Short pause between calls to stay well under per-minute rate limits
   if i < len(TOPICS) - 1:
     time.sleep(15)
 
