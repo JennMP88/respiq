@@ -2,23 +2,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:respiq/main.dart';
 
 void main() {
-  testWidgets('RespIQ displays question and reveals rationale on tap', (WidgetTester tester) async {
+  testWidgets('RespIQ displays question and updates daily count on correct tap',
+      (WidgetTester tester) async {
     await tester.pumpWidget(const RespiqApp());
+    await tester.pump();
 
-    // Verify initial question renders.
     expect(find.text('QUESTION OF THE DAY'), findsOneWidget);
+    expect(find.text('0 today'), findsOneWidget);
     expect(find.text('CO₂ rebreathing'), findsOneWidget);
-    expect(find.text('Next Question'), findsNothing);
 
-    // Tap the correct answer.
     await tester.tap(find.text('CO₂ rebreathing'));
     await tester.pump();
 
-    // Verify feedback and Next Question button appear.
-    expect(find.text('Next Question'), findsOneWidget);
+    expect(find.text('1 today'), findsOneWidget);
 
-    // Tap Next Question to advance.
-    await tester.tap(find.text('Next Question'));
+    final nextButton = find.text('Next Question');
+    await tester.ensureVisible(nextButton);
+    await tester.pumpAndSettle();
+    await tester.tap(nextButton);
     await tester.pump();
 
     expect(find.text('Aerobika'), findsOneWidget);
