@@ -96,7 +96,28 @@ class _ScenarioHomePageState extends State<ScenarioHomePage> {
 
   int _index = 0;
   int? _selectedIndex;
-  int _streakDays = 7;
+  int _todayCorrect = 0;
+  int _streakDays = 1;
+  String? _lastCheckInDate;
+
+  String get _todayKey => DateTime.now().toIso8601String().substring(0, 10);
+
+  @override
+  void initState() {
+    super.initState();
+    _checkInForToday();
+  }
+
+  void _checkInForToday() {
+    final today = _todayKey;
+    if (_lastCheckInDate != today) {
+      if (_lastCheckInDate != null) {
+        _streakDays += 1;
+      }
+      _todayCorrect = 0;
+      _lastCheckInDate = today;
+    }
+  }
 
   Future<void> _syncWidget() async {
     final q = _questions[_index];
@@ -112,7 +133,15 @@ class _ScenarioHomePageState extends State<ScenarioHomePage> {
 
   void _selectOption(int optionIndex) {
     if (_selectedIndex != null) return;
-    setState(() => _selectedIndex = optionIndex);
+    _checkInForToday();
+    final isCorrect = optionIndex == _questions[_index].correctIndex;
+
+    setState(() {
+      _selectedIndex = optionIndex;
+      if (isCorrect) {
+        _todayCorrect += 1;
+      }
+    });
     _syncWidget();
   }
 
@@ -160,16 +189,31 @@ class _ScenarioHomePageState extends State<ScenarioHomePage> {
                       Row(
                         children: [
                           const Icon(
-                            Icons.local_fire_department_outlined,
+                            Icons.check_circle_outline,
+                            color: Color(0xFF4DD0B1),
+                            size: 16,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '$_todayCorrect today',
+                            style: const TextStyle(
+                              color: Color(0xFFE6ECEC),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          const Icon(
+                            Icons.local_fire_department,
                             color: Color(0xFFF5A65B),
                             size: 18,
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            '$_streakDays days',
+                            _streakDays == 1 ? '1 day' : '$_streakDays days',
                             style: const TextStyle(
                               color: Color(0xFFE6ECEC),
-                              fontSize: 14,
+                              fontSize: 13,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
