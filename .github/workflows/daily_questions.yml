@@ -1,0 +1,34 @@
+name: Generate 40 Daily NBRC Questions
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # Runs daily at 6:00 AM EST / 7:00 AM EDT
+  workflow_dispatch: # Lets you click "Run workflow" manually to test
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate 40 questions
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_questions.py
+
+      - name: Commit and push questions.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add questions.json
+          git diff --staged --quiet || git commit -m "chore: daily 40 NBRC questions"
+          git push
