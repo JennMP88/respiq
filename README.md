@@ -1,17 +1,32 @@
-# respiq
 
-A new Flutter project.
+# RespIQ
 
-## Getting Started
+**Breathe. Learn. Repeat.**
 
-This project is a starting point for a Flutter application.
+RespIQ is an AI-powered study app designed to help students prepare for respiratory therapy board exams through interactive practice questions.
 
-A few resources to get you started if this is your first Flutter project:
+## Planned Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- AI-generated NBRC-style practice questions
+- Immediate feedback and answer explanations
+- Clinical scenarios and critical thinking
+- Study streaks and progress tracking
+- Home-screen widgets for iOS and Android
+- Question reporting and feedback
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# respiq
+## Technologies
+
+- Flutter & Dart
+- AI API integration
+
+## Project Status
+
+Currently in development.
+
+## Disclaimer
+
+RespIQ is an independent educational project and is not affiliated with or endorsed by the NBRC. AI-generated content may contain inaccuracies.
+
+---
+
+Built for respiratory therapy students, by a respiratory therapy student.
