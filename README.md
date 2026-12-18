@@ -29,4 +29,3 @@ RespIQ is an independent educational project and is not affiliated with or endor
 
 ---
 
-Built for respiratory therapy students, by a respiratory therapy student.
