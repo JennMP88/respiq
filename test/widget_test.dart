@@ -2,20 +2,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:respiq/main.dart';
 
 void main() {
-  testWidgets('RespIQ cycles scenarios on button tap', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('RespIQ displays question and reveals rationale on tap', (WidgetTester tester) async {
     await tester.pumpWidget(const RespiqApp());
 
-    // Verify the first scenario is displayed.
-    expect(find.text('Oxygen Delivery'), findsOneWidget);
-    expect(find.text('Airway Clearance'), findsNothing);
+    // Verify initial question renders.
+    expect(find.text('QUESTION OF THE DAY'), findsOneWidget);
+    expect(find.text('CO₂ rebreathing'), findsOneWidget);
+    expect(find.text('Next Question'), findsNothing);
 
-    // Tap the button to cycle to the next scenario.
-    await tester.tap(find.text('Next Scenario & Sync Widget'));
+    // Tap the correct answer.
+    await tester.tap(find.text('CO₂ rebreathing'));
     await tester.pump();
 
-    // Verify the second scenario is now displayed.
-    expect(find.text('Oxygen Delivery'), findsNothing);
-    expect(find.text('Airway Clearance'), findsOneWidget);
+    // Verify feedback and Next Question button appear.
+    expect(find.text('Next Question'), findsOneWidget);
+
+    // Tap Next Question to advance.
+    await tester.tap(find.text('Next Question'));
+    await tester.pump();
+
+    expect(find.text('Aerobika'), findsOneWidget);
   });
 }
