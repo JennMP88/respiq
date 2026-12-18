@@ -1,0 +1,526 @@
+{
+  "date": "2026-12-18",
+  "count": 40,
+  "questions": [
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "An adult patient with severe chronic obstructive pulmonary disease (COPD) is admitted to the emergency department with acute-on-chronic hypoxemic respiratory failure. Arterial blood gas results on room air show: pH 7.32, PaCO2 62 mm Hg, PaO2 48 mm Hg, HCO3- 32 mEq/L. Which of the following oxygen delivery devices is most appropriate to initiate therapy?",
+      "options": [
+        "Non-rebreathing mask at 15 L/min",
+        "Simple oxygen mask at 8 L/min",
+        "Nasal cannula at 6 L/min",
+        "Venturi mask delivering 28% oxygen"
+      ],
+      "correctIndex": 3,
+      "rationale": "Patients with chronic hypercapnia are at risk for oxygen-induced hyperventilation and worsening respiratory acidosis; a Venturi mask provides precise, controlled FiO2 to gently raise the PaO2 without removing their hypoxic drive.",
+      "id": 1
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "While conducting safety rounds in the ICU, a respiratory therapist notices a standard brass pressure-reducing valve attached to an E-cylinder of medical air leaking around the threads of the CGA connection. What is the immediate and correct action to take?",
+      "options": [
+        "Tighten the connection firmly using a standard wrench",
+        "Turn off the cylinder valve, bleed the system, and replace the worn washer (pseudorubber gasket)",
+        "Apply Teflon tape to the threads and reconnect the regulator",
+        "Increase the cylinder flow to blow past the leak"
+      ],
+      "correctIndex": 1,
+      "rationale": "CGA connections utilizing post valves and yokes rely on an intact washer to create a seal; the system must be depressurized before replacing the gasket to prevent safety hazards and gas loss.",
+      "id": 2
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "A physician orders oxygen therapy at 4 L/min via nasal cannula for an adult patient. What is the approximate delivered fraction of inspired oxygen (FiO2)?",
+      "options": [
+        "0.24",
+        "0.28",
+        "0.36",
+        "0.44"
+      ],
+      "correctIndex": 2,
+      "rationale": "The rule of thumb for estimating FiO2 via nasal cannula is to start at 21% (room air) and add 4% for every liter per minute of flow (21 + [4 x 4] = 37%, approximately 0.36).",
+      "id": 3
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "A 68-year-old post-operative patient is receiving 60% oxygen via an air-entrainment nebulizer set at 12 L/min. The patient's total minute ventilation suddenly increases from 8 L/min to 15 L/min due to pain and anxiety. How will this change affect the patient's actual delivered FiO2?",
+      "options": [
+        "The FiO2 will remain stable because the nebulizer is set to 60%",
+        "The FiO2 will increase because total gas flow exceeds nebulizer output",
+        "The FiO2 will decrease because the patient's high inspiratory flow exceeds the total flow output of the nebulizer, causing room air entrainment",
+        "The FiO2 will drop to 21% due to circuit disconnection"
+      ],
+      "correctIndex": 2,
+      "rationale": "At 60% FiO2, an air-entrainment nebulizer yields a low total flow output (approx. 13 L/min). When a patient's inspiratory demand exceeds this total flow, room air is entrained, diluting the intended oxygen concentration and lowering the actual delivered FiO2.",
+      "id": 4
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "An H-cylinder of oxygen is measured to have a pressure of 1,200 psig. The patient is receiving oxygen continuously via a non-rebreathing mask at 10 L/min. Given that the cylinder factor for an H-cylinder is 3.14 L/psig, how many hours of duration of flow remain before the tank is empty?",
+      "options": [
+        "approximately 6 hours",
+        "approximately 8 hours",
+        "approximately 12 hours",
+        "approximately 18 hours"
+      ],
+      "correctIndex": 0,
+      "rationale": "Duration = (Pressure x Cylinder Factor) / Flow Rate = (1,200 psig x 3.14 L/psig) / 10 L/min = 3,768 L / 10 L/min = 376.8 minutes. Dividing 376.8 by 60 minutes yields approximately 6.28 hours.",
+      "id": 5
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "An adult patient with severe chronic obstructive pulmonary disease (COPD) is admitted to the emergency department with acute-on-chronic hypercapnic respiratory failure. Arterial blood gas results on room air show: pH 7.31, PaCO2 68 mm Hg, PaO2 45 mm Hg, HCO3- 34 mEq/L. The physician orders 3L/min nasal cannula. Which of the following is the most appropriate initial oxygen delivery device to prevent worsening respiratory acidosis while treating hypoxemia?",
+      "options": [
+        "Simple oxygen mask at 5 L/min",
+        "Non-rebreather mask at 15 L/min",
+        "Venturi mask delivering 24% to 28% oxygen",
+        "High-flow nasal cannula at 40 L/min and 100% FiO2"
+      ],
+      "correctIndex": 2,
+      "rationale": "Patients with chronic hypercapnia rely on hypoxic drive and are at risk for absorption atelectasis and worsening hypercapnia with high FiO2. A Venturi mask provides precise, controlled low-flow oxygen to safely raise PaO2 without removing the hypoxic stimulus.",
+      "id": 6
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "A respiratory therapist is checking an E-cylinder of medical air in preparation for patient transport. The pressure gauge reads 1100 psig, and the therapist plans to run a transport ventilator at a constant flow of 8 L/min. Given that the cylinder factor for an E-cylinder is 0.28 L/psig, approximately how long will the cylinder last before pressure drops to 200 psig?",
+      "options": [
+        "15 minutes",
+        "31 minutes",
+        "39 minutes",
+        "62 minutes"
+      ],
+      "correctIndex": 1,
+      "rationale": "Available pressure is 1100 - 200 (safety reserve) = 900 psig. Duration = (Pressure \u00d7 Cylinder Factor) / Flow = (900 \u00d7 0.28) / 8 = 252 / 8 = 31.5 minutes.",
+      "id": 7
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "A 56-year-old male with acute respiratory distress syndrome (ARDS) is receiving mechanical ventilation with an FiO2 of 0.80 and positive end-expiratory pressure (PEEP) of 12 cmH2O. His arterial blood gas results are: pH 7.42, PaCO2 38 mm Hg, PaO2 58 mm Hg, SaO2 88%. The respiratory therapist calculates the patient's P/F ratio. Which of the following classifications of ARDS does this patient exhibit?",
+      "options": [
+        "Mild ARDS",
+        "Moderate ARDS",
+        "Severe ARDS",
+        "Normal oxygenation status"
+      ],
+      "correctIndex": 1,
+      "rationale": "The P/F ratio is calculated as PaO2/FiO2 (58 / 0.80 = 72.5). According to the Berlin definition, a P/F ratio between 100 and 200 with PEEP >= 5 cmH2O classifies the ARDS as moderate.",
+      "id": 8
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "Which of the following safety systems is specifically designed to prevent the interchange of high-pressure medical gas cylinders (greater than 200 psig) with the wrong equipment?",
+      "options": [
+        "Diameter Index Safety System (DISS)",
+        "American Standard Safety System (ASSS)",
+        "Pin-Index Safety System (PISS)",
+        "Quick-connect system"
+      ],
+      "correctIndex": 1,
+      "rationale": "The American Standard Safety System (ASSS) uses threaded connections with specific thread sizes, pitch, and left/right-handed threading to prevent misconnection of high-pressure medical gas cylinders.",
+      "id": 9
+    },
+    {
+      "topic": "Oxygen Therapy & Medical Gases",
+      "question": "A patient is receiving oxygen via a air-entrainment mask (Venturi mask) set at an FiO2 of 0.35 with an oxygen flow rate of 6 L/min. The patient's inspiratory flow rate suddenly increases due to tachypnea and respiratory distress. What will happen to the delivered FiO2 and total flow output from the mask?",
+      "options": [
+        "FiO2 will decrease and total flow output will decrease",
+        "FiO2 will increase and total flow output will increase",
+        "FiO2 will decrease and total flow output will remain unchanged",
+        "FiO2 will increase and total flow output will become inadequate to meet patient demand"
+      ],
+      "correctIndex": 0,
+      "rationale": "When a patient's inspiratory demand exceeds the total flow output of a Venturi mask, the patient room air entrainment increases, which dilutes the oxygen mixture, causing the delivered FiO2 to decrease.",
+      "id": 10
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "A 56-year-old male with chronic bronchitis is admitted with acute shortness of breath. His ABG results on room air are: pH 7.32, PaCO2 60 torr, HCO3- 31 mEq/L, PaO2 52 torr. Which of the following best describes this acid-base status?",
+      "options": [
+        "Acute respiratory acidosis with partial renal compensation",
+        "Chronic respiratory acidosis with partial renal compensation",
+        "Acute on chronic respiratory acidosis with full compensation",
+        "Metabolic alkalosis with acute respiratory failure"
+      ],
+      "correctIndex": 1,
+      "rationale": "The elevated HCO3- (31 mEq/L) alongside a high PaCO2 (60 torr) and a mildly depressed pH (7.32) indicates a chronic (fully or partially compensated) respiratory acidosis, which is expected in a patient with chronic bronchitis.",
+      "id": 11
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "A 24-year-old female is brought to the emergency department following a panic attack. She is tachypneic with a respiratory rate of 32 breaths/min. Her ABG results show: pH 7.50, PaCO2 28 torr, HCO3- 24 mEq/L, PaO2 98 torr. What is the primary disorder?",
+      "options": [
+        "Metabolic alkalosis",
+        "Compensated respiratory alkalosis",
+        "Acute respiratory alkalosis",
+        "Combined respiratory and metabolic alkalosis"
+      ],
+      "correctIndex": 2,
+      "rationale": "An elevated pH (> 7.45) with a decreased PaCO2 (< 35 torr) and a normal bicarbonate level indicates an acute respiratory alkalosis caused by hyperventilation from the panic attack.",
+      "id": 12
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "A 68-year-old patient in the ICU is being mechanically ventilated. The respiratory therapist reviews the latest ABG: pH 7.20, PaCO2 35 torr, HCO3- 14 mEq/L, PaO2 110 torr. The patient's clinical history includes severe sepsis. What is the interpretation?",
+      "options": [
+        "Respiratory acidosis",
+        "Metabolic alkalosis",
+        "Uncompensated metabolic acidosis",
+        "Respiratory alkalosis with metabolic acidosis"
+      ],
+      "correctIndex": 2,
+      "rationale": "A low pH (7.20) combined with a low HCO3- (14 mEq/L) and a normal PaCO2 points directly to an uncompensated metabolic acidosis, commonly seen in severe sepsis due to lactic acid accumulation.",
+      "id": 13
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "A patient with severe diabetic ketoacidosis has the following ABG on room air: pH 7.15, PaCO2 24 torr, HCO3- 8 mEq/L, PaO2 100 torr. What compensatory mechanism is primarily observed in this patient?",
+      "options": [
+        "Renal retention of bicarbonate",
+        "Hyperventilation to decrease PaCO2",
+        "Hypoventilation to increase PaCO2",
+        "Renal excretion of hydrogen ions"
+      ],
+      "correctIndex": 1,
+      "rationale": "To compensate for the primary metabolic acidosis, the respiratory system rapidly increases ventilation (Kussmaul breathing) to blow off CO2 and raise the pH.",
+      "id": 14
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "A 45-year-old male with persistent vomiting for three days presents with lethargy and muscle weakness. His ABG results are: pH 7.48, PaCO2 44 torr, HCO3- 32 mEq/L, PaO2 85 torr. What is the correct acid-base interpretation?",
+      "options": [
+        "Uncompensated metabolic alkalosis",
+        "Partially compensated metabolic alkalosis",
+        "Metabolic alkalosis with acute respiratory acidosis",
+        "Uncompensated respiratory alkalosis"
+      ],
+      "correctIndex": 0,
+      "rationale": "Prolonged vomiting leads to a loss of gastric acid, resulting in elevated bicarbonate (32 mEq/L) and a high pH (7.48). Because the PaCO2 remains normal (44 torr), the condition is an uncompensated metabolic alkalosis.",
+      "id": 15
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "A 58-year-old male with a history of severe COPD presents to the emergency department in acute respiratory distress. He is lethargic and cyanotic. Arterial blood gas results on room air show: pH 7.28, PaCO2 72 mmHg, HCO3 33 mEq/L, PaO2 45 mmHg. Which of the following is the most appropriate initial oxygenation and ventilation strategy?",
+      "options": [
+        "Initiate non-invasive positive pressure ventilation (NIPPV) and titrate FiO2 to maintain SpO2 88-92%",
+        "Intubate immediately and place on mechanical ventilation with a tidal volume of 10 mL/kg",
+        "Administer 100% oxygen via non-rebreather mask to rapidly correct the profound hypoxemia",
+        "Administer sodium bicarbonate intravenously to correct the severe acidemia"
+      ],
+      "correctIndex": 0,
+      "rationale": "This patient has acute-on-chronic respiratory failure with severe hypoxemia and acidemia. NIPPV should be initiated to reduce PaCO2 and work of breathing, while controlled oxygenation targets 88-92% to avoid suppressing the hypoxic drive or worsening V/Q mismatch.",
+      "id": 16
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "Which of the following cellular buffers provides the fastest response time in maintaining acid-base homeostasis?",
+      "options": [
+        "Renal system",
+        "Bicarbonate buffer system",
+        "Phosphate buffer system",
+        "Respiratory system"
+      ],
+      "correctIndex": 1,
+      "rationale": "The chemical buffer systems, particularly the bicarbonate-carbonic acid system, act almost instantaneously (within seconds) to neutralize changes in pH, whereas the respiratory system takes minutes to hours, and the kidneys take days.",
+      "id": 17
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "A 45-year-old female post-motor vehicle crash is intubated and mechanically ventilated. Her current ABG values are: pH 7.49, PaCO2 31 mmHg, HCO3 24 mEq/L, PaO2 98 mmHg, SaO2 99%. Based on these findings, how should the respiratory therapist interpret this blood gas?",
+      "options": [
+        "Fully compensated metabolic alkalosis",
+        "Uncompensated respiratory acidosis",
+        "Acute respiratory alkalosis",
+        "Combined metabolic and respiratory acidosis"
+      ],
+      "correctIndex": 2,
+      "rationale": "An elevated pH (> 7.45) indicates alkalemia, and a decreased PaCO2 (< 35 mmHg) driven by alveolar hyperventilation indicates a primary respiratory alkalosis with no renal compensation yet (normal HCO3).",
+      "id": 18
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "A 67-year-old female is admitted with severe sepsis and septic shock. Her arterial blood gas results are: pH 7.21, PaCO2 28 mmHg, HCO3 11 mEq/L, PaO2 85 mmHg. Calculated anion gap is 22 mEq/L. Which of the following best explains this clinical picture?",
+      "options": [
+        "Metabolic alkalosis with respiratory compensation",
+        "High anion gap metabolic acidosis with respiratory compensation",
+        "Normal anion gap metabolic acidosis with superimposed respiratory acidosis",
+        "Acute respiratory acidosis with renal compensation"
+      ],
+      "correctIndex": 1,
+      "rationale": "A low pH, low HCO3, and high anion gap (normal is 8-12 mEq/L) indicate a high anion gap metabolic acidosis (likely lactic acidosis from sepsis), with the low PaCO2 representing appropriate respiratory compensation (hyperventilation/Kussmaul breathing).",
+      "id": 19
+    },
+    {
+      "topic": "ABG Interpretation & Clinical Assessment",
+      "question": "An adult patient is receiving mechanical ventilation following a drug overdose. The morning ABG reveals: pH 7.32, PaCO2 55 mmHg, HCO3 28 mEq/L, PaO2 88 mmHg. The physician asks the respiratory therapist to classify this acid-base status. What is the correct interpretation?",
+      "options": [
+        "Acute respiratory acidosis",
+        "Fully compensated respiratory acidosis",
+        "Partially compensated respiratory acidosis",
+        "Metabolic acidosis with respiratory compensation"
+      ],
+      "correctIndex": 2,
+      "rationale": "The pH is acidotic (7.32) with an elevated PaCO2 (55 mmHg), indicating a respiratory source. Because the bicarbonate has elevated (28 mEq/L) above the normal range but has not fully restored the pH to the normal range (7.35-7.45), this is a partially compensated respiratory acidosis.",
+      "id": 20
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "A 34-year-old male with ARDS is being mechanically ventilated in the volume-control assist/control mode. The following ABG results are obtained: pH 7.31, PaCO2 52 torr, PaO2 68 torr, HCO3- 26 mEq/L, SaO2 90% on FiO2 0.60 and PEEP 10 cmH2O. Peak inspiratory pressure is 42 cmH2O and plateau pressure is 32 cmH2O. Which of the following ventilator changes should the respiratory therapist make first?",
+      "options": [
+        "Increase the tidal volume to 8 mL/kg of predicted body weight",
+        "Decrease the mandatory rate to lower the PaCO2",
+        "Decrease the tidal volume to target a plateau pressure <= 30 cmH2O",
+        "Increase the PEEP to 14 cmH2O to improve oxygenation"
+      ],
+      "correctIndex": 2,
+      "rationale": "In ARDS, limiting plateau pressure to <= 30 cmH2O is critical to prevent ventilator-induced lung injury (VILI). Although the patient is hypercapnic (permissive hypercapnia), lowering the tidal volume takes precedence over correcting the mild acidosis.",
+      "id": 21
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "Which of the following ventilator parameters is primarily adjusted to directly manipulate the PaO2 in a patient with acute hypoxemic respiratory failure?",
+      "options": [
+        "Tidal volume",
+        "Peak inspiratory flow",
+        "Mandatory rate",
+        "PEEP"
+      ],
+      "correctIndex": 3,
+      "rationale": "Positive End-Expiratory Pressure (PEEP) increases functional residual capacity (FRC) and recruits collapsed alveoli, which directly improves oxygenation (PaO2).",
+      "id": 22
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "A 60-year-old female with COPD is receiving mechanical ventilation in SIMV mode with pressure support. Over the last 2 hours, her spontaneous respiratory rate has increased from 16 to 30 breaths/min, and her use of accessory muscles has become prominent. The ventilator is triggering frequently, but end-inspiratory flow does not match patient demand. Which of the following adjustments is most appropriate?",
+      "options": [
+        "Increase the peak inspiratory flow rate and adjust flow-by sensitivity",
+        "Switch the patient to Control mode and administer neuromuscular blockade",
+        "Increase the set mandatory tidal volume",
+        "Decrease the level of pressure support to 5 cmH2O"
+      ],
+      "correctIndex": 0,
+      "rationale": "Patient-ventilator dyssynchrony during inspiration is often caused by inadequate inspiratory flow demand. Increasing the peak inspiratory flow or changing the flow waveform, along with optimizing trigger sensitivity, will reduce work of breathing.",
+      "id": 23
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "A 70-kg ideal body weight male is recovering from pneumonia and is undergoing a spontaneous breathing trial (SBT) via T-piece. After 30 minutes, the patient exhibits a respiratory rate of 34 breaths/min, heart rate of 122/min, SpO2 of 88% on an FiO2 of 0.40, and diaphoresis. Which of the following is the most appropriate action?",
+      "options": [
+        "Obtain an arterial blood gas to confirm hypercapnia",
+        "Stop the SBT and resume previous mechanical ventilation settings",
+        "Increase the FiO2 to 0.60 and continue the SBT for another 30 minutes",
+        "Apply 5 cmH2O of continuous positive airway pressure (CPAP)"
+      ],
+      "correctIndex": 1,
+      "rationale": "The patient meets standard failure criteria for an SBT (tachypnea > 30, tachycardia > 120, desaturation < 90%, and physical distress signs). The trial should be immediately terminated and ventilatory support resumed.",
+      "id": 24
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "A respiratory therapist is reviewing scalar graphics for a patient receiving volume-control ventilation. The flow-time scalar shows that flow does not return to zero before the next breath is initiated. Which of the following ventilator alarms is most likely to activate?",
+      "options": [
+        "High pressure limit",
+        "Low exhaled tidal volume",
+        "Auto-PEEP (Dynamic hyperinflation)",
+        "Apnea"
+      ],
+      "correctIndex": 2,
+      "rationale": "Failure of the expiratory flow to return to zero before the next inspiration indicates incomplete exhalation, leading to gas trapping and intrinsic PEEP (auto-PEEP).",
+      "id": 25
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "A 34-year-old male with ARDS is being mechanically ventilated in the volume-control assist/control mode. The following arterial blood gas results are obtained: pH 7.31, PaCO2 52 torr, PaO2 58 torr, HCO3- 26 mEq/L, SaO2 89% on an FIO2 of 0.80 and PEEP of 12 cm H2O. Peak inspiratory pressure is 42 cm H2O and plateau pressure is 36 cm H2O. Which of the following changes should the respiratory therapist recommend first?",
+      "options": [
+        "Increase the tidal volume to 8 mL/kg of predicted body weight",
+        "Switch to pressure-control ventilation and increase the PEEP",
+        "Increase the set respiratory rate to 20/min",
+        "Decrease the set tidal volume to target a plateau pressure < 30 cm H2O"
+      ],
+      "correctIndex": 3,
+      "rationale": "To prevent ventilator-induced lung injury in ARDS, plateau pressure must be maintained below 30 cm H2O. Decreasing the tidal volume protects the lung parenchyma despite the resulting permissive hypercapnia.",
+      "id": 26
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "Which of the following ventilator waveforms best indicates the presence of a significant endotracheal tube cuff leak during volume-controlled ventilation?",
+      "options": [
+        "A flow-time curve that does not return to zero at end-expiration",
+        "A pressure-time curve showing a gradual upward slope during the inspiratory pause",
+        "A volume-time curve that fails to return to the baseline on the expiratory side",
+        "A pressure-volume loop exhibiting a 'bird beak' or overdistension appearance"
+      ],
+      "correctIndex": 2,
+      "rationale": "A volume-time curve that does not return to baseline indicates that the exhaled volume is less than the inhaled volume, which is characteristic of a circuit leak or an endotracheal tube cuff leak.",
+      "id": 27
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "A 56-year-old female is recovering from septic shock and is being weaned from mechanical ventilation on SIMV with pressure support of 10 cm H2O, FIO2 0.35, and PEEP 5 cm H2O. Her spontaneous respiratory rate is 26/min, her tidal volume is 3.2 mL/kg, and her Rapid Shallow Breathing Index (RSBI) is calculated at 115 breaths/min/L. Which of the following actions is most appropriate?",
+      "options": [
+        "Extubate the patient immediately",
+        "Increase the pressure support level to 16 cm H2O",
+        "Initiate a Spontaneous Breathing Trial (SBT) via T-piece",
+        "Switch the mode to continuous mandatory ventilation (CMV)"
+      ],
+      "correctIndex": 1,
+      "rationale": "An RSBI greater than 100 combined with a rapid, shallow breathing pattern and low spontaneous tidal volume indicates weaning failure and respiratory muscle fatigue. Increasing pressure support will assist her work of breathing.",
+      "id": 28
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "A 68-year-old male with chronic obstructive pulmonary disease (COPD) is intubated and placed on volume-control ventilation. Thirty minutes later, his blood pressure drops from 130/80 to 90/50 mm Hg, and his trachea is observed to be shifted to the right. The ventilator high-pressure alarm is sounding continuously. What is the most appropriate immediate intervention?",
+      "options": [
+        "Obtain an emergent stat chest radiograph",
+        "Perform needle decompression of the left hemithorax",
+        "Increase the set respiratory rate to wash out carbon dioxide",
+        "Administer a fluid bolus of 500 mL normal saline"
+      ],
+      "correctIndex": 1,
+      "rationale": "The clinical presentation of hypotension, tracheal deviation to the right, and high peak pressures indicates a tension pneumothorax on the left side, which requires immediate needle decompression before imaging.",
+      "id": 29
+    },
+    {
+      "topic": "Mechanical Ventilation",
+      "question": "What is the primary physiological mechanism by which the application of Positive End-Expiratory Pressure (PEEP) improves arterial oxygenation in patients with acute hypoxemic respiratory failure?",
+      "options": [
+        "Increasing cardiac output and mixed venous oxygen saturation",
+        "Decreasing physiological deadspace ventilation",
+        "Preventing alveolar collapse at end-expiration and recruiting collapsed alveoli",
+        "Lowering the anatomical work of breathing imposed by the artificial airway"
+      ],
+      "correctIndex": 2,
+      "rationale": "PEEP works primarily by keeping alveoli open at the end of expiration (functional residual capacity enhancement) and recruiting previously collapsed alveoli, thereby decreasing intrapulmonary shunting.",
+      "id": 30
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "A 58-year-old male with COPD is receiving mechanical ventilation. Over the last 30 minutes, peak inspiratory pressure has increased significantly while plateau pressure has remained stable. The respiratory therapist auscultates diminished breath sounds on the right side. Which of the following is the most appropriate immediate action?",
+      "options": [
+        "Obtain an emergent stat chest radiograph",
+        "Decrease the set respiratory rate",
+        "Perform endotracheal suctioning",
+        "Administer an albuterol treatment"
+      ],
+      "correctIndex": 2,
+      "rationale": "An increasing peak pressure with a stable plateau pressure indicates an increase in airway resistance, most commonly caused by secretions in the endotracheal tube or large airways. Immediate suctioning is the most appropriate action.",
+      "id": 31
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "An adult patient in the intensive care unit is being evaluated for extubation readiness following a 5-day course of mechanical ventilation. Which of the following rapid shallow breathing index (RSBI) values calculated during a spontaneous breathing trial indicates that the patient is a candidate for extubation?",
+      "options": [
+        "125 breaths/min/L",
+        "105 breaths/min/L",
+        "75 breaths/min/L",
+        "140 breaths/min/L"
+      ],
+      "correctIndex": 2,
+      "rationale": "The rapid shallow breathing index (f/Vt) is calculated by dividing the respiratory rate by the tidal volume in liters. An RSBI of less than 105 breaths/min/L is generally accepted as a predictor of successful extubation.",
+      "id": 32
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "A respiratory therapist is preparing to intubate an adult patient in acute respiratory failure. During pre-oxygenation using a non-rebreather mask, the reservoir bag completely collapses upon inspiration. Which of the following adjustments should the therapist make?",
+      "options": [
+        "Increase the oxygen flow to the mask",
+        "Switch to a simple oxygen mask",
+        "Tighten the mask seal around the face",
+        "Add 10 cmH2O of PEEP"
+      ],
+      "correctIndex": 0,
+      "rationale": "A non-rebreather mask reservoir bag should not completely deflate during inspiration. If it does, the oxygen flow rate is inadequate to meet the patient's inspiratory demand and must be increased.",
+      "id": 33
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "A patient with status asthmaticus is intubated and mechanically ventilated. Arterial blood gas analysis reveals: pH 7.21, PaCO2 58 torr, PaO2 88 torr, HCO3- 23 mEq/L, SaO2 96% on FIO2 0.50. The respiratory therapist notes auto-PEEP on the ventilator waveform. Which of the following ventilator changes is most appropriate to address the auto-PEEP?",
+      "options": [
+        "Decrease peak inspiratory flow",
+        "Increase the set respiratory rate",
+        "Increase inspiratory time",
+        "Increase inspiratory flow rate"
+      ],
+      "correctIndex": 3,
+      "rationale": "Auto-PEEP is caused by inadequate expiratory time. Increasing the inspiratory flow rate shortens inspiratory time, thereby prolonging the expiratory time and allowing more time for complete exhalation.",
+      "id": 34
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "A 45-year-old female is admitted with a severe asthma exacerbation. After receiving multiple doses of inhaled beta-2 agonists and anticholinergics via nebulizer with minimal relief, the physician orders intravenous methylprednisolone. What is the primary pharmacological rationale for administering this corticosteroid?",
+      "options": [
+        "To provide immediate bronchodilation through smooth muscle relaxation",
+        "To reduce airway inflammation and suppress the delayed immune response",
+        "To liquefy thick mucus plugs in the large airways",
+        "To directly stimulate the central respiratory drive"
+      ],
+      "correctIndex": 1,
+      "rationale": "Corticosteroids do not provide immediate bronchodilation; rather, they reduce airway inflammation, mucosal edema, and hyperresponsiveness, typically taking several hours to show a significant clinical effect.",
+      "id": 35
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "A 58-year-old male with COPD is receiving mechanical ventilation via a volume-controlled mode. The respiratory therapist notes peak inspiratory pressure (PIP) is increasing while plateau pressure (Pplat) remains stable. Which of the following is the most likely cause?",
+      "options": [
+        "Mucus plugging in the major airways",
+        "Development of a tension pneumothorax",
+        "Decreased lung compliance",
+        "Pulmonary edema"
+      ],
+      "correctIndex": 0,
+      "rationale": "An increase in PIP with a stable Pplat indicates an increase in airway resistance, commonly caused by bronchospasm or secretions in the airway, rather than a change in lung compliance.",
+      "id": 36
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "A 4-year-old child is brought to the emergency department with stridor, drooling, and high fever, suspected of having epiglottitis. Which of the following is the most appropriate initial management for this patient?",
+      "options": [
+        "Perform immediate awake direct laryngoscopy",
+        "Obtain an immediate STAT arterial blood gas",
+        "Administer racemic epinephrine via aerosol mask",
+        "Keep the child calm in a comfortable position and prepare for immediate intubation"
+      ],
+      "correctIndex": 3,
+      "rationale": "Agitating a child with epiglottitis can cause complete airway obstruction. The patient should be kept calm and managed in a controlled setting with personnel skilled in pediatric airway management ready to intubate.",
+      "id": 37
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "An adult patient is intubated with an 8.0 mm endotracheal tube secured at 23 cm at the lips. Auscultation reveals breath sounds only on the right side of the chest. Which of the following actions should the respiratory therapist take?",
+      "options": [
+        "Withdraw the endotracheal tube to 21 cm",
+        "Advance the endotracheal tube 2 cm",
+        "Recommend an immediate stat chest radiograph",
+        "Deflate the cuff and reposition the head"
+      ],
+      "correctIndex": 0,
+      "rationale": "Unilateral breath sounds on the right indicate right mainstem intubation, which occurs when the tube is inserted too far. Withdrawing the tube slightly restores bilateral breath sounds.",
+      "id": 38
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "A patient with status asthmaticus is intubated and mechanically ventilated. After initiating ventilation, the respiratory therapist notes significant auto-PEEP on the scalar graphics. Which of the following adjustments would best help reduce auto-PEEP?",
+      "options": [
+        "Increase the set tidal volume",
+        "Decrease the inspiratory flow rate",
+        "Increase the respiratory rate",
+        "Increase the inspiratory time"
+      ],
+      "correctIndex": 2,
+      "rationale": "Increasing the respiratory rate shortens the expiratory time, worsening breath stacking and auto-PEEP. Conversely, decreasing the rate, increasing inspiratory flow, or decreasing tidal volume allows more time for complete exhalation.",
+      "id": 39
+    },
+    {
+      "topic": "Airway Management, Equipment & Pharmacology",
+      "question": "A patient is receiving continuous mechanical ventilation with a heated humidifier. The therapist notices excessive condensation in the inspiratory limb of the breathing circuit. Which of the following is the most appropriate action?",
+      "options": [
+        "Drain the condensate into the humidifier water reservoir",
+        "Increase the temperature setting of the humidifier",
+        "Use water traps positioned at the lowest points of the circuit",
+        "Disconnect the circuit and empty the tubing directly onto the floor"
+      ],
+      "correctIndex": 2,
+      "rationale": "Water traps collect condensate from the breathing circuit, preventing it from reaching the patient or flowing back into the humidifier. Condensate should never be drained back into the active humidification system to avoid contamination.",
+      "id": 40
+    }
+  ]
+}
