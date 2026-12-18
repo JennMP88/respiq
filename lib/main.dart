@@ -18,10 +18,37 @@ class RespiqApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'RespIQ',
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.dark(useMaterial3: true).copyWith(
+        scaffoldBackgroundColor: const Color(0xFF0E1415),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF4DD0B1),
+          brightness: Brightness.dark,
+        ),
+      ),
       home: const ScenarioHomePage(),
     );
   }
+}
+
+class DailyQuestion {
+  final String date;
+  final String category;
+  final String subtitle;
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+  final String rationale;
+
+  const DailyQuestion({
+    required this.date,
+    required this.category,
+    required this.subtitle,
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+    required this.rationale,
+  });
 }
 
 class ScenarioHomePage extends StatefulWidget {
@@ -32,54 +59,273 @@ class ScenarioHomePage extends StatefulWidget {
 }
 
 class _ScenarioHomePageState extends State<ScenarioHomePage> {
-  final List<(String, String)> _scenarios = const [
-    ('Oxygen Delivery', 'COPD patient on 2 L/min NC: SpO2 is 91%. Next step?'),
-    ('Airway Clearance', 'Cystic fibrosis teen: compare PEP vs. HFCWO timing.'),
-    ('ABG Check', 'pH 7.31, PaCO2 58, HCO3 26. Primary disorder?'),
+  final List<DailyQuestion> _questions = const [
+    DailyQuestion(
+      date: 'Dec 18',
+      category: 'Oxygen therapy',
+      subtitle: 'NBRC-style practice',
+      prompt:
+          'A patient receiving oxygen through a simple face mask at 3 L/min is at greatest risk for which complication?',
+      options: [
+        'Oxygen toxicity',
+        'CO₂ rebreathing',
+        'Absorption atelectasis',
+        'Pulmonary barotrauma',
+      ],
+      correctIndex: 1,
+      rationale:
+          'A simple face mask requires at least 5 L/min to flush exhaled CO₂ from the mask reservoir. Below 5 L/min, CO₂ rebreathing can occur.',
+    ),
+    DailyQuestion(
+      date: 'Dec 19',
+      category: 'Airway clearance',
+      subtitle: 'NBRC-style practice',
+      prompt:
+          'Which device provides positive expiratory pressure (PEP) with oscillation to mobilize secretions?',
+      options: [
+        'Simple face mask',
+        'Aerobika',
+        'Venturi mask',
+        'Pulse oximeter',
+      ],
+      correctIndex: 1,
+      rationale:
+          'Aerobika is an oscillating PEP (OPEP) device that combines positive pressure with airway vibrations to loosen mucus.',
+    ),
   ];
 
   int _index = 0;
-  String _status = 'Ready';
+  int? _selectedIndex;
+  int _streakDays = 7;
 
   Future<void> _syncWidget() async {
-    final (category, prompt) = _scenarios[_index];
+    final q = _questions[_index];
     try {
-      await WidgetService.pushScenario(category: category, prompt: prompt);
-      setState(() => _status = 'Queued widget update for "$category"');
-    } catch (e) {
-      setState(() => _status = 'Preview mode (no native widget channel): $e');
+      await WidgetService.pushScenario(
+        category: '${q.category} · ${q.date}',
+        prompt: q.prompt,
+      );
+    } catch (_) {
+      // Expected in Chrome preview mode.
     }
+  }
+
+  void _selectOption(int optionIndex) {
+    if (_selectedIndex != null) return;
+    setState(() => _selectedIndex = optionIndex);
+    _syncWidget();
+  }
+
+  void _nextQuestion() {
+    setState(() {
+      _index = (_index + 1) % _questions.length;
+      _selectedIndex = null;
+    });
+    _syncWidget();
   }
 
   @override
   Widget build(BuildContext context) {
-    final (category, prompt) = _scenarios[_index];
+    final q = _questions[_index];
+    const labels = ['A.', 'B.', 'C.', 'D.'];
+
     return Scaffold(
-      appBar: AppBar(title: const Text('RespIQ')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(category, style: Theme.of(context).textTheme.labelLarge),
-            const SizedBox(height: 8),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(prompt, style: Theme.of(context).textTheme.titleMedium),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Header
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.air, color: Color(0xFF4DD0B1), size: 22),
+                          SizedBox(width: 8),
+                          Text(
+                            'Respiratory Daily',
+                            style: TextStyle(
+                              color: Color(0xFF4DD0B1),
+                              fontSize: 19,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.local_fire_department_outlined,
+                            color: Color(0xFFF5A65B),
+                            size: 18,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '$_streakDays days',
+                            style: const TextStyle(
+                              color: Color(0xFFE6ECEC),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  const Divider(color: Color(0xFF222D2F), height: 1),
+                  const SizedBox(height: 18),
+
+                  // Eyebrow + Date
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'QUESTION OF THE DAY',
+                        style: TextStyle(
+                          color: Color(0xFF9FB0B2),
+                          fontSize: 12,
+                          letterSpacing: 0.8,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        q.date,
+                        style: const TextStyle(
+                          color: Color(0xFFC4D0D2),
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+
+                  // Category subtitle
+                  Text(
+                    '${q.category} · ${q.subtitle}',
+                    style: const TextStyle(
+                      color: Color(0xFF4DD0B1),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  // Question prompt
+                  Text(
+                    q.prompt,
+                    style: const TextStyle(
+                      color: Color(0xFFF3F6F6),
+                      fontSize: 19,
+                      height: 1.4,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+
+                  // Answer options
+                  ...List.generate(q.options.length, (i) {
+                    final isSelected = _selectedIndex == i;
+                    final isCorrect = i == q.correctIndex;
+                    final showFeedback = _selectedIndex != null;
+
+                    Color bgColor = const Color(0xFF1B2325);
+                    Color borderColor = const Color(0xFF2C383B);
+                    if (showFeedback && isCorrect) {
+                      bgColor = const Color(0xFF16352F);
+                      borderColor = const Color(0xFF4DD0B1);
+                    } else if (showFeedback && isSelected && !isCorrect) {
+                      bgColor = const Color(0xFF3A1F21);
+                      borderColor = const Color(0xFFE57373);
+                    }
+
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => _selectOption(i),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
+                          decoration: BoxDecoration(
+                            color: bgColor,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: borderColor, width: 1.2),
+                          ),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 26,
+                                child: Text(
+                                  labels[i],
+                                  style: const TextStyle(
+                                    color: Color(0xFF9FB0B2),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  q.options[i],
+                                  style: const TextStyle(
+                                    color: Color(0xFFEAF0F0),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+
+                  // Rationale + Next button after answering
+                  if (_selectedIndex != null) ...[
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF151E20),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0xFF283538)),
+                      ),
+                      child: Text(
+                        q.rationale,
+                        style: const TextStyle(
+                          color: Color(0xFFD0DBDC),
+                          fontSize: 14,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: _nextQuestion,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF4DD0B1),
+                        foregroundColor: const Color(0xFF0E1415),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      child: const Text(
+                        'Next Question',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () {
-                setState(() => _index = (_index + 1) % _scenarios.length);
-                _syncWidget();
-              },
-              child: const Text('Next Scenario & Sync Widget'),
-            ),
-            const SizedBox(height: 12),
-            Text(_status, style: Theme.of(context).textTheme.bodySmall),
-          ],
+          ),
         ),
       ),
     );
