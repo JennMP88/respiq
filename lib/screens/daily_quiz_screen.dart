@@ -78,12 +78,13 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
 
     if (_lastActiveDate == todayKey) {
       if (_streakDays == 0) {
+        final fallbackBest = _bestStreakDays > 1 ? _bestStreakDays : 1;
         await prefs.setInt(_streakKey, 1);
-        await prefs.setInt(_bestStreakKey, _bestStreakDays > 1 ? _bestStreakDays : 1);
+        await prefs.setInt(_bestStreakKey, fallbackBest);
         if (mounted) {
           setState(() {
             _streakDays = 1;
-            _bestStreakDays = _bestStreakDays > 1 ? _bestStreakDays : 1;
+            _bestStreakDays = fallbackBest;
           });
         }
       }
@@ -106,12 +107,11 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
     }
   }
 
- Future<void> _onSelectAnswer(int questionIndex, int optionIndex) async {
-  if (_selectedAnswers.containsKey(questionIndex)) return;
-  setState(() => _selectedAnswers[questionIndex] = optionIndex);
-  await _recordStudyActivity();
-}
-
+  Future<void> _onSelectAnswer(int questionIndex, int optionIndex) async {
+    if (_selectedAnswers.containsKey(questionIndex)) return;
+    setState(() => _selectedAnswers[questionIndex] = optionIndex);
+    await _recordStudyActivity();
+  }
 
   void _refresh() {
     setState(() {
@@ -218,15 +218,20 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'QUESTION OF THE DAY',
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.55),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 1.2,
+                            Expanded(
+                              child: Text(
+                                'QUESTION OF THE DAY',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.55),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 1.2,
+                                ),
                               ),
                             ),
+                            const SizedBox(width: 8),
                             Text(
                               dateLabel,
                               style: TextStyle(
@@ -361,15 +366,18 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
         children: [
           const Icon(Icons.air, color: _tealAccent, size: 24),
           const SizedBox(width: 10),
-          const Text(
-            'Respiratory Daily',
-            style: TextStyle(
-              color: _tealAccent,
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
+          const Expanded(
+            child: Text(
+              'Respiratory Daily',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: _tealAccent,
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-          const Spacer(),
           IconButton(
             onPressed: _refresh,
             icon: const Icon(Icons.refresh, size: 20, color: Colors.white54),

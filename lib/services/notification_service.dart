@@ -11,7 +11,6 @@ class NotificationService {
   static const _dailyId = 1001;
 
   Future<void> init() async {
-    // Local notifications don't run on Flutter Web / Chrome.
     if (kIsWeb) return;
 
     tz.initializeTimeZones();
@@ -29,9 +28,8 @@ class NotificationService {
       iOS: iosSettings,
     );
 
-    await _plugin.initialize(initSettings);
+    await _plugin.initialize(settings: initSettings);
 
-    // Android 13+ runtime permission prompt
     await _plugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
@@ -54,7 +52,6 @@ class NotificationService {
       minute,
     );
 
-    // If 7:30 PM already passed today, schedule for tomorrow.
     if (scheduled.isBefore(now)) {
       scheduled = scheduled.add(const Duration(days: 1));
     }
