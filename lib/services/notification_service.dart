@@ -76,14 +76,12 @@ class NotificationService {
     );
 
     await _plugin.zonedSchedule(
-      _dailyId,
-      'Respiratory Daily',
-      'Keep the flame alive 🔥',
-      scheduled,
-      details,
+      id: _dailyId,
+      title: 'Respiratory Daily',
+      body: 'Keep the flame alive 🔥',
+      scheduledDate: scheduled,
+      notificationDetails: details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
