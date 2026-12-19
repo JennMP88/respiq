@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/nbrc_question.dart';
 import '../services/question_service.dart';
+import '../widget_service.dart';
 
 class DailyQuizScreen extends StatefulWidget {
   const DailyQuizScreen({super.key});
@@ -81,6 +82,11 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
         final fallbackBest = _bestStreakDays > 1 ? _bestStreakDays : 1;
         await prefs.setInt(_streakKey, 1);
         await prefs.setInt(_bestStreakKey, fallbackBest);
+        await WidgetService.syncDailyCard(
+          streakDays: 1,
+          topic: 'Respiratory Daily',
+          questionPreview: 'Tap to keep your streak alive 🔥',
+        );
         if (mounted) {
           setState(() {
             _streakDays = 1;
@@ -97,6 +103,11 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
     await prefs.setInt(_streakKey, nextStreak);
     await prefs.setInt(_bestStreakKey, nextBest);
     await prefs.setString(_lastActiveDateKey, todayKey);
+    await WidgetService.syncDailyCard(
+      streakDays: nextStreak,
+      topic: 'Respiratory Daily',
+      questionPreview: 'Tap to keep your streak alive 🔥',
+    );
 
     if (mounted) {
       setState(() {

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'screens/daily_quiz_screen.dart';
 import 'services/notification_service.dart';
+import 'widget_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await NotificationService.instance.init();
   await NotificationService.instance.scheduleDailyReminder(hour: 19, minute: 30);
+  await WidgetService.init();
   runApp(const RespiqApp());
 }
 

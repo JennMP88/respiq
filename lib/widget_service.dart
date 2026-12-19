@@ -1,23 +1,29 @@
+import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
 
 class WidgetService {
-  static const String appGroupId = 'group.com.jpdev.respiq';
-  static const String iOSWidgetName = 'RespiqHomeWidget';
-  static const String androidWidgetName = 'RespiqHomeWidget';
+  WidgetService._();
 
-  static Future<void> initialize() async {
-    await HomeWidget.setAppGroupId(appGroupId);
+  // Used on iOS later (must match the App Group ID in Xcode)
+  static const _appGroupId = 'group.com.respiq.app';
+
+  static Future<void> init() async {
+    if (kIsWeb) return;
+    await HomeWidget.setAppGroupId(_appGroupId);
   }
 
-  static Future<void> pushScenario({
-    required String prompt,
-    required String category,
+  static Future<void> syncDailyCard({
+    required int streakDays,
+    required String topic,
+    required String questionPreview,
   }) async {
-    await HomeWidget.saveWidgetData<String>('prompt', prompt);
-    await HomeWidget.saveWidgetData<String>('category', category);
+    if (kIsWeb) return;
+    await HomeWidget.saveWidgetData<int>('streak_days', streakDays);
+    await HomeWidget.saveWidgetData<String>('topic', topic);
+    await HomeWidget.saveWidgetData<String>('question_preview', questionPreview);
     await HomeWidget.updateWidget(
-      iOSName: iOSWidgetName,
-      androidName: androidWidgetName,
+      androidName: 'RespiqWidgetProvider',
+      iOSName: 'RespiqWidget',
     );
   }
 }
