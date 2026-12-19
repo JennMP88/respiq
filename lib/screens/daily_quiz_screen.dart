@@ -274,103 +274,115 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
                         ],
                         if (picked != null) ...[
                           const SizedBox(height: 18),
-                          Container(
-                            width: double.infinity,
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(
-                              color: _cardColor,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: picked == q.correctIndex
-                                    ? _tealAccent
-                                    : _tealAccent.withValues(alpha: 0.45),
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  height: 4,
-                                  width: double.infinity,
-                                  color: _tealAccent,
+                          Builder(
+                            builder: (context) {
+                              final isCorrect = picked == q.correctIndex;
+                              return Container(
+                                width: double.infinity,
+                                clipBehavior: Clip.antiAlias,
+                                decoration: BoxDecoration(
+                                  color: _cardColor,
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: isCorrect
+                                        ? _tealAccent
+                                        : _tealAccent.withValues(alpha: 0.45),
+                                  ),
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      height: 4,
+                                      width: double.infinity,
+                                      color: _tealAccent,
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(16),
+                                      child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                              vertical: 3,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: _tealAccent
-                                                  .withValues(alpha: 0.16),
-                                              borderRadius:
-                                                  BorderRadius.circular(999),
-                                              border: Border.all(
-                                                color: _tealAccent
-                                                    .withValues(alpha: 0.45),
-                                              ),
-                                            ),
-                                            child: const Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                  Icons.check_circle_outline,
-                                                  size: 13,
-                                                  color: _tealAccent,
-                                                ),
-                                                SizedBox(width: 4),
-                                                Text(
-                                                  'CORRECT ANSWER',
-                                                  style: TextStyle(
-                                                    color: _tealAccent,
-                                                    fontSize: 11,
-                                                    fontWeight: FontWeight.w700,
-                                                    letterSpacing: 0.6,
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              if (isCorrect) ...[
+                                                Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                    horizontal: 8,
+                                                    vertical: 3,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    color: _tealAccent
+                                                        .withValues(alpha: 0.16),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            999),
+                                                    border: Border.all(
+                                                      color: _tealAccent
+                                                          .withValues(alpha: 0.45),
+                                                    ),
+                                                  ),
+                                                  child: const Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Icon(
+                                                        Icons
+                                                            .check_circle_outline,
+                                                        size: 13,
+                                                        color: _tealAccent,
+                                                      ),
+                                                      SizedBox(width: 4),
+                                                      Text(
+                                                        'CORRECT ANSWER',
+                                                        style: TextStyle(
+                                                          color: _tealAccent,
+                                                          fontSize: 11,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          letterSpacing: 0.6,
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
+                                                const SizedBox(width: 10),
                                               ],
-                                            ),
+                                              Expanded(
+                                                child: Text(
+                                                  isCorrect
+                                                      ? 'Correct'
+                                                      : 'Correct answer: ${_letterFor(q.correctIndex)} ${q.options[q.correctIndex]}',
+                                                  style: const TextStyle(
+                                                    color: _tealAccent,
+                                                    fontWeight: FontWeight.w700,
+                                                    fontSize: 15,
+                                                    height: 1.3,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
-                                          const SizedBox(width: 10),
-                                          Expanded(
-                                            child: Text(
-                                              picked == q.correctIndex
-                                                  ? 'Correct'
-                                                  : 'Correct answer: ${_letterFor(q.correctIndex)} ${q.options[q.correctIndex]}',
+                                          if (q.rationale.isNotEmpty) ...[
+                                            const SizedBox(height: 10),
+                                            Text(
+                                              q.rationale,
                                               style: const TextStyle(
-                                                color: _tealAccent,
-                                                fontWeight: FontWeight.w700,
-                                                fontSize: 15,
-                                                height: 1.3,
+                                                color: Colors.white70,
+                                                height: 1.45,
                                               ),
                                             ),
-                                          ),
+                                          ],
                                         ],
                                       ),
-                                      if (q.rationale.isNotEmpty) ...[
-                                        const SizedBox(height: 10),
-                                        Text(
-                                          q.rationale,
-                                          style: const TextStyle(
-                                            color: Colors.white70,
-                                            height: 1.45,
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
+                              );
+                            },
                           ),
                         ],
                         const SizedBox(height: 20),
