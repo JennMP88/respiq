@@ -106,10 +106,12 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
     }
   }
 
-  Future<void> _onSelectAnswer(int questionIndex, int optionIndex) async {
-    setState(() => _selectedAnswers[questionIndex] = optionIndex);
-    await _recordStudyActivity();
-  }
+ Future<void> _onSelectAnswer(int questionIndex, int optionIndex) async {
+  if (_selectedAnswers.containsKey(questionIndex)) return;
+  setState(() => _selectedAnswers[questionIndex] = optionIndex);
+  await _recordStudyActivity();
+}
+
 
   void _refresh() {
     setState(() {
@@ -428,7 +430,7 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
+        onTap: isAnswered ? null : onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
           decoration: BoxDecoration(
