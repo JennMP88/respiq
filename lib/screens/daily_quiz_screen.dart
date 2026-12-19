@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/nbrc_question.dart';
 import '../services/question_service.dart';
 
@@ -10,126 +11,439 @@ class DailyQuizScreen extends StatefulWidget {
 }
 
 class _DailyQuizScreenState extends State<DailyQuizScreen> {
+  static const _bgColor = Color(0xFF0F1417);
+  static const _cardColor = Color(0xFF1D2327);
+  static const _borderColor = Color(0xFF2B3338);
+  static const _tealAccent = Color(0xFF26A69A);
+  static const _streakKey = 'respiq_streak_days';
+
   final _service = QuestionService();
   late Future<QuestionBatch> _batchFuture;
+
+  int _currentIndex = 0;
+  int _streakDays = 7;
+  bool _showSummary = false;
   final Map<int, int> _selectedAnswers = {};
 
   @override
   void initState() {
     super.initState();
+    _loadStreak();
     _batchFuture = _service.loadDailyQuestions();
+  }
+
+  Future<void> _loadStreak() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getInt(_streakKey);
+    if (saved != null && mounted) {
+      setState(() => _streakDays = saved);
+    }
   }
 
   void _refresh() {
     setState(() {
+      _currentIndex = 0;
+      _showSummary = false;
       _selectedAnswers.clear();
       _batchFuture = _service.loadDailyQuestions(forceRefresh: true);
     });
   }
 
+  String _formatShortDate(String raw) {
+    final parsed = DateTime.tryParse(raw);
+    if (parsed == null) return raw;
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    return '${months[parsed.month - 1]} ${parsed.day}';
+  }
+
+  String _letterFor(int index) {
+    const letters = ['A.', 'B.', 'C.', 'D.', 'E.', 'F.'];
+    return index < letters.length ? letters[index] : '${index + 1}.';
+  }
+
+  int _scoreFor(QuestionBatch batch) {
+    var score = 0;
+    for (var i = 0; i < batch.questions.length; i++) {
+      if (_selectedAnswers[i] == batch.questions[i].correctIndex) {
+        score++;
+      }
+    }
+    return score;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('RespiQ Daily NBRC'),
-        actions: [
+      backgroundColor: _bgColor,
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildTopHeader(),
+            const Divider(height: 1, thickness: 1, color: _borderColor),
+            Expanded(
+              child: FutureBuilder<QuestionBatch>(
+                future: _batchFuture,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(
+                      child: CircularProgressIndicator(color: _tealAccent),
+                    );
+                  }
+                  if (snapshot.hasError || !snapshot.hasData) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text(
+                              "Could not load today's questions.",
+                              style: TextStyle(color: Colors.white70),
+                            ),
+                            const SizedBox(height: 12),
+                            OutlinedButton(
+                              onPressed: _refresh,
+                              child: const Text('Try Again'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+
+                  final batch = snapshot.data!;
+                  if (batch.questions.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        'No questions in this batch.',
+                        style: TextStyle(color: Colors.white70),
+                      ),
+                    );
+                  }
+
+                  if (_showSummary) {
+                    return _buildSummary(batch);
+                  }
+
+                  final safeIndex =
+                      _currentIndex.clamp(0, batch.questions.length - 1);
+                  final q = batch.questions[safeIndex];
+                  final picked = _selectedAnswers[safeIndex];
+                  final isLast = safeIndex == batch.questions.length - 1;
+                  final dateLabel = batch.date.isNotEmpty
+                      ? _formatShortDate(batch.date)
+                      : '${safeIndex + 1}/${batch.questions.length}';
+
+                  return SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'QUESTION OF THE DAY',
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.55),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 1.2,
+                              ),
+                            ),
+                            Text(
+                              dateLabel,
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.72),
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          '${q.topic} · NBRC-style practice',
+                          style: const TextStyle(
+                            color: _tealAccent,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          q.question,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 21,
+                            fontWeight: FontWeight.w600,
+                            height: 1.35,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        for (var i = 0; i < q.options.length; i++) ...[
+                          _buildOptionTile(
+                            index: i,
+                            text: q.options[i],
+                            picked: picked,
+                            correctIndex: q.correctIndex,
+                            onTap: () =>
+                                setState(() => _selectedAnswers[safeIndex] = i),
+                          ),
+                          if (i < q.options.length - 1)
+                            const SizedBox(height: 12),
+                        ],
+                        if (picked != null) ...[
+                          const SizedBox(height: 18),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: _cardColor,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: picked == q.correctIndex
+                                    ? _tealAccent
+                                    : Colors.redAccent.withValues(alpha: 0.7),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  picked == q.correctIndex
+                                      ? 'Correct'
+                                      : 'Correct answer: ${_letterFor(q.correctIndex)} ${q.options[q.correctIndex]}',
+                                  style: TextStyle(
+                                    color: picked == q.correctIndex
+                                        ? _tealAccent
+                                        : Colors.redAccent,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 15,
+                                  ),
+                                ),
+                                if (q.rationale.isNotEmpty) ...[
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    q.rationale,
+                                    style: const TextStyle(
+                                      color: Colors.white70,
+                                      height: 1.45,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 20),
+                        Row(
+                          children: [
+                            TextButton.icon(
+                              onPressed: safeIndex == 0
+                                  ? null
+                                  : () => setState(
+                                      () => _currentIndex = safeIndex - 1),
+                              icon: const Icon(Icons.chevron_left),
+                              label: const Text('Prev'),
+                            ),
+                            const Spacer(),
+                            Text(
+                              '${safeIndex + 1} / ${batch.questions.length}',
+                              style: const TextStyle(color: Colors.white54),
+                            ),
+                            const Spacer(),
+                            TextButton.icon(
+                              onPressed: () => setState(() {
+                                if (isLast) {
+                                  _showSummary = true;
+                                } else {
+                                  _currentIndex = safeIndex + 1;
+                                }
+                              }),
+                              icon: Icon(
+                                isLast ? Icons.check : Icons.chevron_right,
+                              ),
+                              label: Text(isLast ? 'Summary' : 'Next'),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTopHeader() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      child: Row(
+        children: [
+          const Icon(Icons.air, color: _tealAccent, size: 24),
+          const SizedBox(width: 10),
+          const Text(
+            'Respiratory Daily',
+            style: TextStyle(
+              color: _tealAccent,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const Spacer(),
           IconButton(
             onPressed: _refresh,
-            icon: const Icon(Icons.refresh),
-            tooltip: 'Reload questions',
+            icon: const Icon(Icons.refresh, size: 20, color: Colors.white54),
+            tooltip: 'Reload batch',
+            visualDensity: VisualDensity.compact,
+          ),
+          const SizedBox(width: 4),
+          const Icon(
+            Icons.local_fire_department_outlined,
+            color: Colors.amber,
+            size: 20,
+          ),
+          const SizedBox(width: 4),
+          Text(
+            '$_streakDays days',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ],
       ),
-      body: FutureBuilder<QuestionBatch>(
-        future: _batchFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError || !snapshot.hasData) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text('Could not load today\'s questions.'),
-                    const SizedBox(height: 12),
-                    ElevatedButton(
-                      onPressed: _refresh,
-                      child: const Text('Try Again'),
-                    ),
-                  ],
+    );
+  }
+
+  Widget _buildOptionTile({
+    required int index,
+    required String text,
+    required int? picked,
+    required int correctIndex,
+    required VoidCallback onTap,
+  }) {
+    final isSelected = picked == index;
+    final isAnswered = picked != null;
+    final isCorrectOption = index == correctIndex;
+
+    Color border = _borderColor;
+    Color letterColor = Colors.white54;
+    if (isAnswered && isCorrectOption) {
+      border = _tealAccent;
+      letterColor = _tealAccent;
+    } else if (isSelected) {
+      border = Colors.redAccent;
+      letterColor = Colors.redAccent;
+    }
+
+    return Material(
+      color: _cardColor,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: border),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 28,
+                child: Text(
+                  _letterFor(index),
+                  style: TextStyle(
+                    color: letterColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-            );
-          }
-
-          final batch = snapshot.data!;
-          return ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: batch.questions.length + 1,
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(
-                    'Batch: ${batch.date} • ${batch.questions.length} questions',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                );
-              }
-
-              final qIndex = index - 1;
-              final q = batch.questions[qIndex];
-              final picked = _selectedAnswers[qIndex];
-
-              return Card(
-                margin: const EdgeInsets.only(bottom: 16),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(q.topic,
-                          style: Theme.of(context).textTheme.labelLarge),
-                      const SizedBox(height: 6),
-                      Text('${qIndex + 1}. ${q.question}'),
-                      const SizedBox(height: 12),
-                      for (var i = 0; i < q.options.length; i++)
-                        RadioListTile<int>(
-                          value: i,
-                          groupValue: picked,
-                          title: Text(q.options[i]),
-                          onChanged: (val) {
-                            if (val != null) {
-                              setState(() => _selectedAnswers[qIndex] = val);
-                            }
-                          },
-                        ),
-                      if (picked != null) ...[
-                        const Divider(),
-                        Text(
-                          picked == q.correctIndex
-                              ? 'Correct!'
-                              : 'Answer: ${q.options[q.correctIndex]}',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: picked == q.correctIndex
-                                ? Colors.green
-                                : Colors.red,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(q.rationale),
-                      ],
-                    ],
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  text,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16.5,
+                    height: 1.3,
                   ),
                 ),
-              );
-            },
-          );
-        },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSummary(QuestionBatch batch) {
+    final score = _scoreFor(batch);
+    return Center(
+      child: Container(
+        margin: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: _cardColor,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _borderColor),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Batch Summary',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              '$score / ${batch.questions.length} correct',
+              style: const TextStyle(
+                color: _tealAccent,
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                OutlinedButton(
+                  onPressed: () => setState(() {
+                    _showSummary = false;
+                    _currentIndex = 0;
+                  }),
+                  child: const Text('Review'),
+                ),
+                const SizedBox(width: 12),
+                FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: _tealAccent),
+                  onPressed: () => setState(() {
+                    _selectedAnswers.clear();
+                    _currentIndex = 0;
+                    _showSummary = false;
+                  }),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

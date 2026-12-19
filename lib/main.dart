@@ -10,9 +10,25 @@ class RespiqApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const bgColor = Color(0xFF0F1417);
+    const tealAccent = Color(0xFF26A69A);
+
+    final darkTheme = ThemeData(
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: bgColor,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: tealAccent,
+        brightness: Brightness.dark,
+        surface: bgColor,
+      ),
+      useMaterial3: true,
+    );
+
     return MaterialApp(
       title: 'RespiQ',
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+      theme: darkTheme,
+      darkTheme: darkTheme,
+      themeMode: ThemeMode.dark,
       home: const DailyQuizScreen(),
     );
   }
