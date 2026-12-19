@@ -15,13 +15,18 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
   static const _cardColor = Color(0xFF1D2327);
   static const _borderColor = Color(0xFF2B3338);
   static const _tealAccent = Color(0xFF26A69A);
+
   static const _streakKey = 'respiq_streak_days';
+  static const _bestStreakKey = 'respiq_best_streak_days';
+  static const _lastActiveDateKey = 'respiq_last_active_date';
 
   final _service = QuestionService();
   late Future<QuestionBatch> _batchFuture;
 
   int _currentIndex = 0;
-  int _streakDays = 7;
+  int _streakDays = 0;
+  int _bestStreakDays = 0;
+  String? _lastActiveDate;
   bool _showSummary = false;
   final Map<int, int> _selectedAnswers = {};
 
@@ -32,12 +37,78 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
     _batchFuture = _service.loadDailyQuestions();
   }
 
+  String _dateKey(DateTime dt) {
+    final y = dt.year.toString().padLeft(4, '0');
+    final m = dt.month.toString().padLeft(2, '0');
+    final d = dt.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
+  }
+
+  DateTime _dateOnly(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
+
   Future<void> _loadStreak() async {
     final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getInt(_streakKey);
-    if (saved != null && mounted) {
-      setState(() => _streakDays = saved);
+    final today = _dateOnly(DateTime.now());
+    final todayKey = _dateKey(today);
+    final yesterdayKey = _dateKey(today.subtract(const Duration(days: 1)));
+
+    var savedStreak = prefs.getInt(_streakKey) ?? 0;
+    final savedBest = prefs.getInt(_bestStreakKey) ?? savedStreak;
+    final lastDate = prefs.getString(_lastActiveDateKey);
+
+    if (lastDate != null && lastDate != todayKey && lastDate != yesterdayKey) {
+      savedStreak = 0;
+      await prefs.setInt(_streakKey, 0);
     }
+
+    if (mounted) {
+      setState(() {
+        _streakDays = savedStreak;
+        _bestStreakDays = savedBest;
+        _lastActiveDate = lastDate;
+      });
+    }
+  }
+
+  Future<void> _recordStudyActivity() async {
+    final prefs = await SharedPreferences.getInstance();
+    final today = _dateOnly(DateTime.now());
+    final todayKey = _dateKey(today);
+    final yesterdayKey = _dateKey(today.subtract(const Duration(days: 1)));
+
+    if (_lastActiveDate == todayKey) {
+      if (_streakDays == 0) {
+        await prefs.setInt(_streakKey, 1);
+        await prefs.setInt(_bestStreakKey, _bestStreakDays > 1 ? _bestStreakDays : 1);
+        if (mounted) {
+          setState(() {
+            _streakDays = 1;
+            _bestStreakDays = _bestStreakDays > 1 ? _bestStreakDays : 1;
+          });
+        }
+      }
+      return;
+    }
+
+    final nextStreak = (_lastActiveDate == yesterdayKey) ? _streakDays + 1 : 1;
+    final nextBest = nextStreak > _bestStreakDays ? nextStreak : _bestStreakDays;
+
+    await prefs.setInt(_streakKey, nextStreak);
+    await prefs.setInt(_bestStreakKey, nextBest);
+    await prefs.setString(_lastActiveDateKey, todayKey);
+
+    if (mounted) {
+      setState(() {
+        _streakDays = nextStreak;
+        _bestStreakDays = nextBest;
+        _lastActiveDate = todayKey;
+      });
+    }
+  }
+
+  Future<void> _onSelectAnswer(int questionIndex, int optionIndex) async {
+    setState(() => _selectedAnswers[questionIndex] = optionIndex);
+    await _recordStudyActivity();
   }
 
   void _refresh() {
@@ -189,8 +260,7 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
                             text: q.options[i],
                             picked: picked,
                             correctIndex: q.correctIndex,
-                            onTap: () =>
-                                setState(() => _selectedAnswers[safeIndex] = i),
+                            onTap: () => _onSelectAnswer(safeIndex, i),
                           ),
                           if (i < q.options.length - 1)
                             const SizedBox(height: 12),
@@ -305,18 +375,26 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
             visualDensity: VisualDensity.compact,
           ),
           const SizedBox(width: 4),
-          const Icon(
-            Icons.local_fire_department_outlined,
-            color: Colors.amber,
-            size: 20,
-          ),
-          const SizedBox(width: 4),
-          Text(
-            '$_streakDays days',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
+          Tooltip(
+            message: 'Best streak: $_bestStreakDays days',
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.local_fire_department_outlined,
+                  color: Colors.amber,
+                  size: 20,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  '$_streakDays days',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -418,6 +496,11 @@ class _DailyQuizScreenState extends State<DailyQuizScreen> {
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Current streak: $_streakDays days (Best: $_bestStreakDays)',
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
             const SizedBox(height: 20),
             Row(

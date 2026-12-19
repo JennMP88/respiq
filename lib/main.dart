@@ -26,6 +26,7 @@ class RespiqApp extends StatelessWidget {
 
     return MaterialApp(
       title: 'RespiQ',
+      debugShowCheckedModeBanner: false,
       theme: darkTheme,
       darkTheme: darkTheme,
       themeMode: ThemeMode.dark,
